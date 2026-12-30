@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শেখার ঘর</title>
+<meta name="claude:search" content="A Bangla learning app with short lessons and quizzes on languages, maths, science, agriculture and computers. Pick a subject, read the lessons, then answer questions.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f6;--card:#fff;--ink:#14332c;--line:#c5dbd3;--main:#0b6b55;--on:#fff;--ok:#c9efd3;--no:#f8d3cd;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1f1b;--card:#172e28;--ink:#e5f2ed;--line:#31534a;--main:#63d1ae;--on:#06221b;--ok:#1d5432;--no:#66302a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1f1b;--card:#172e28;--ink:#e5f2ed;--line:#31534a;--main:#63d1ae;--on:#06221b;--ok:#1d5432;--no:#66302a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Hind Siliguri",sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font-size:2.2rem;color:var(--main);margin:.5rem 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;width:100%;text-align:left;margin:.3rem 0;cursor:pointer}
+button.go{background:var(--main);color:var(--on);border:0;font-weight:700;text-align:center}
+section{background:var(--card);border-radius:14px;border-left:6px solid var(--main);padding:.7rem 1rem;margin:.7rem 0}
+h1{background:var(--main);color:var(--on)!important;border-radius:20px;padding:1rem;text-align:center}
+button{transition:transform .15s;box-shadow:0 3px 0 var(--line)}
+button:active{transform:scale(.97)}
+button.sub{font-size:1.25rem;font-weight:700;border-left:8px solid var(--c);padding:1rem}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:.6rem 0}
+.bar i{display:block;height:100%;background:var(--main)}
+.yes{animation:pop .6s}
+.bad{animation:shake .5s}
+@keyframes pop{40%{transform:scale(1.08)}70%{transform:scale(.97)}}
+@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.fx{position:fixed;top:45%;left:50%;font-size:2rem;pointer-events:none;animation:fly 1.1s ease-out forwards}
+.face{position:fixed;top:35%;left:0;right:0;text-align:center;font-size:6rem;pointer-events:none;animation:face 1.1s forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+@keyframes face{0%{transform:scale(0)}30%{transform:scale(1.2)}75%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.yes,.bad{animation:none}.fx{display:none}}
+h3{margin:.3rem 0;color:var(--main)}
+p{margin:.3rem 0;white-space:pre-line}
+.logo{display:block;width:150px;margin:0 auto}
+.msg{display:flex;gap:.5rem;align-items:flex-start;margin:.6rem 0;animation:in .4s}
+.msg span{font-size:2.4rem}
+.msg p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.5rem .9rem}
+.me{flex-direction:row-reverse}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.msg{animation:none}}
+.pts{text-align:center;font-weight:700;font-size:1.15rem;color:var(--main)}
+.ask{animation:drop .8s cubic-bezier(.3,1.6,.5,1) both}
+h3.ask{background:var(--card);border:3px solid var(--main);border-radius:20px;padding:1.2rem;text-align:center;font-size:1.35rem}
+.msg.ask p{border:3px solid var(--main);font-size:1.3rem;font-weight:700}
+.msg.ask span{font-size:3.4rem;animation:bob 1s ease-in-out .8s 3}
+.ask~button{animation:rise .5s .6s both}
+.ask~button.yes{animation:pop .6s}
+.ask~button.bad{animation:shake .5s}
+@keyframes drop{from{opacity:0;transform:translateY(-70vh) scale(.6)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(8deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){.ask,.msg.ask span,.ask~button,.ask~button.yes,.ask~button.bad{animation:none}}
+.teach{border:4px solid #f2a81d;text-align:center;font-size:1.15rem}
+.teach strong{display:block;font-size:1.7rem;color:var(--main)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const S=[
+{n:"ভাষা",l:[["ইংরেজি","Hello = হ্যালো\nThank you = ধন্যবাদ\nWhat is your name? = আপনার নাম কী?"],["আরবি","আস-সালামু আলাইকুম = আপনার ওপর শান্তি বর্ষিত হোক\nশুকরান = ধন্যবাদ"],["হিন্দি","নমস্তে = নমস্কার\nধন্যবাদ = ধন্যবাদ\nপানি = পানি (জল)"]],
+q:[["Thank you মানে কী?",["ধন্যবাদ","বিদায়","দুঃখিত"],0],["আরবিতে ‘শুকরান’ মানে?",["পানি","ধন্যবাদ","বই"],1]]},
+{n:"গণিত",l:[["শতকরা","শতকরা মানে প্রতি ১০০-তে।\n২০০ টাকার ১০% = ২০ টাকা।"],["ক্ষেত্রফল","আয়তক্ষেত্রের ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।\n৫ × ৪ = ২০ বর্গমিটার।"]],
+q:[["৫০০ টাকার ২০% কত?",["৫০","১০০","২০০"],1],["৬ মিটার × ৩ মিটার ঘরের ক্ষেত্রফল?",["৯ বর্গমিটার","১৮ বর্গমিটার","৩৬ বর্গমিটার"],1]]},
+{n:"বিজ্ঞান",l:[["সালোকসংশ্লেষণ","গাছ সূর্যের আলো, পানি ও কার্বন ডাই-অক্সাইড থেকে খাবার বানায় এবং অক্সিজেন ছাড়ে।"],["পানির তিন অবস্থা","কঠিন (বরফ), তরল (পানি), গ্যাস (বাষ্প)।"]],
+q:[["খাবার বানানোর সময় গাছ কোন গ্যাস ছাড়ে?",["অক্সিজেন","নাইট্রোজেন","হাইড্রোজেন"],0],["বরফ কোন অবস্থা?",["তরল","গ্যাস","কঠিন"],2]]},
+{n:"কৃষি",l:[["মাটি পরীক্ষা","সার দেওয়ার আগে মাটি পরীক্ষা করলে ঠিক পরিমাণ জানা যায়, খরচও কমে।"],["ধানের মৌসুম","বাংলাদেশে প্রধান তিনটি: আউশ, আমন ও বোরো।"],["জৈব সার","গোবর ও কম্পোস্ট মাটির স্বাস্থ্য ভালো রাখে।"]],
+q:[["কোনটি ধানের মৌসুম?",["বোরো","বর্ষালি আম","খেসারি"],0],["কোনটি জৈব সার?",["ইউরিয়া","কম্পোস্ট","টিএসপি"],1]]},
+{n:"কম্পিউটার",l:[["মূল অংশ","ইনপুট: কিবোর্ড, মাউস\nআউটপুট: মনিটর, প্রিন্টার\nপ্রসেসর: হিসাব ও কাজ করে"],["নিরাপত্তা","কাউকে OTP বা পাসওয়ার্ড বলবেন না।"]],
+q:[["কোনটি ইনপুট যন্ত্র?",["মনিটর","কিবোর্ড","প্রিন্টার"],1],["OTP কাকে বলবেন?",["ফোন করা ব্যক্তিকে","বন্ধুকে","কাউকে না"],2]]}];
+const app=document.getElementById("app");
+let best={};try{best=JSON.parse(localStorage.getItem("best"))||{}}catch(e){}
+const bn=n=>n.toLocaleString("bn-BD");
+function el(t,x,c){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;app.append(e);return e}
+function btn(x,f,c){const b=el("button",x,c);b.onclick=f;return b}
+function clear(t){app.textContent="";el("h1",t);el("div","🏆 মোট পয়েন্ট: "+bn(pts),"pts");scrollTo(0,0)}
+let pts=0;try{pts=+localStorage.getItem("pts")||0}catch(e){}
+function fx(x,c){const e=document.createElement("div");e.className=c;e.textContent=x;e.setAttribute("aria-hidden","true");document.body.append(e);setTimeout(()=>e.remove(),1200);return e}
+function react(ok){if(ok){pts++;try{localStorage.setItem("pts",pts)}catch(e){}const c=app.querySelector(".pts");if(c){c.textContent="🏆 মোট পয়েন্ট: "+bn(pts)+"  (+১)";c.classList.add("yes")}}fx(ok?"🥳":"😢","face");if(ok)for(let n=0;n<24;n++){const e=fx(["🎉","⭐","✨","🎊"][n%4],"fx"),g=n/24*6.283,r=90+Math.random()*130;e.style.setProperty("--x",Math.cos(g)*r+"px");e.style.setProperty("--y",Math.sin(g)*r+"px")}}
+function home(){clear("শেখার ঘর");app.insertAdjacentHTML("afterbegin",'<svg class="logo" viewBox="0 0 120 120" role="img" aria-label="শেখার ঘর লোগো"><path d="M60 4 108 22V62Q104 98 60 116Q16 98 12 62V22Z" fill="#0b3d33" stroke="#f2c14e" stroke-width="5"/><path d="M38 40 34 20l14 10 12-16 12 16 14-10-4 20Z" fill="#f2c14e"/><path d="M26 54Q46 46 60 58Q74 46 94 54V86Q74 78 60 90Q46 78 26 86Z" fill="#fff" stroke="#f2c14e" stroke-width="3"/><path d="M60 58V90" stroke="#0b3d33" stroke-width="3"/></svg>');btn("👩‍🏫  শিক্ষকের সঙ্গে ইংরেজি",()=>talk(0,0),"go");btn("♾️  একটানা ইংরেজি শিখুন",()=>endless(),"go");el("p","কী শিখতে চান?");
+S.slice(0,5).forEach((s,i)=>{const b=btn(["🌍","➗","🔬","🌾","💻"][i]+"  "+s.n+(s.n in best?"  ⭐ "+bn(best[s.n])+"/"+bn(s.q.length):""),()=>i?lesson(i):langs(),"sub");b.style.setProperty("--c",["#e2557a","#4a7de0","#8b5cd6","#4a9e3f","#e08a1e"][i])})}
+function lesson(i){clear(S[i].n);
+S[i].l.forEach(([h,t])=>{const c=el("section","");const a=document.createElement("h3"),p=document.createElement("p");a.textContent=h;p.textContent=t;c.append(a,p)});
+btn("কুইজ দিন",()=>quiz(i,0,0),"go");if(i>4)btn("সব ভাষা",langs);btn("সব বিষয়",home)}
+function quiz(i,k,score){const s=S[i];clear(s.n+" কুইজ");
+grow(i,s,k);if(k==s.q.length){el("p","আপনি "+bn(s.q.length)+"টির মধ্যে "+bn(score)+"টি সঠিক করেছেন।");
+best[s.n]=Math.max(score,best[s.n]||0);try{localStorage.setItem("best",JSON.stringify(best))}catch(e){}
+btn("আবার দিন",()=>quiz(i,0,0),"go");btn("সব বিষয়",home);return}
+const [q,o,a]=s.q[k];const bar=el("div","","bar"),f=document.createElement("i");f.style.width=(k+1)/s.q.length*100+"%";bar.append(f);el("h3",q,"ask");let done=false;
+const bs=o.map((x,j)=>btn(x,()=>{if(done)return;done=true;bs[a].style.background="var(--ok)";if(j!=a){bs[j].style.background="var(--no)";bs[j].classList.add("bad")}else{score++;bs[j].classList.add("yes")}react(j==a);el("p",j==a?"✅ দারুণ! সঠিক উত্তর।":"❌ ভুল হয়েছে। সঠিক উত্তর: "+o[a]);if(j!=a)teach(q,o[a]);btn("পরেরটি",()=>quiz(i,k+1,score),"go")}))}
+const L=`🇬🇧 যুক্তরাজ্য|ইংরেজি|Hello|হ্যালো|Thank you|থ্যাংক ইউ|Water|ওয়াটার
+🇸🇦 সৌদি আরব|আরবি|مرحبا|মারহাবান|شكرا|শুকরান|ماء|মা’
+🇮🇳 ভারত|হিন্দি|नमस्ते|নমস্তে|धन्यवाद|ধন্যবাদ|पानी|পানি
+🇵🇰 পাকিস্তান|উর্দু|السلام علیکم|আসসালামু আলাইকুম|شکریہ|শুকরিয়া|پانی|পানি
+🇨🇳 চীন|চীনা|你好|নি হাও|谢谢|শিয়ে শিয়ে|水|শুয়েই
+🇯🇵 জাপান|জাপানি|こんにちは|কোন্নিচিওয়া|ありがとう|আরিগাতো|水|মিজু
+🇰🇷 দক্ষিণ কোরিয়া|কোরীয়|안녕하세요|আন্নিয়ংহাসেয়ো|감사합니다|খামসাহামনিদা|물|মুল
+🇫🇷 ফ্রান্স|ফরাসি|Bonjour|বোঁজুর|Merci|মেরসি|Eau|ও
+🇪🇸 স্পেন|স্প্যানিশ|Hola|ওলা|Gracias|গ্রাসিয়াস|Agua|আগুয়া
+🇩🇪 জার্মানি|জার্মান|Hallo|হালো|Danke|ডাংকে|Wasser|ভাসার
+🇮🇹 ইতালি|ইতালীয়|Ciao|চাও|Grazie|গ্রাৎসিয়ে|Acqua|আকওয়া
+🇷🇺 রাশিয়া|রুশ|Привет|প্রিভিয়েত|Спасибо|স্পাসিবা|Вода|ভাদা
+🇹🇷 তুরস্ক|তুর্কি|Merhaba|মেরহাবা|Teşekkürler|তেশেক্কুরলের|Su|সু
+🇲🇾 মালয়েশিয়া|মালয়|Helo|হেলো|Terima kasih|তেরিমা কাসিহ|Air|আইর
+🇧🇷 ব্রাজিল|পর্তুগিজ|Olá|ওলা|Obrigado|ওব্রিগাদু|Água|আগুয়া`.split("\n").map(r=>r.split("|"));
+L.forEach(([c,n,h,hp,t,tp,w,wp],k)=>{const m=["সম্ভাষণ","ধন্যবাদ","পানি"],f=[h,t,w];S.push({n:n+" ভাষা",c:c,l:[["সম্ভাষণ (হ্যালো)",h+"\nউচ্চারণ: "+hp],["ধন্যবাদ",t+"\nউচ্চারণ: "+tp],["পানি",w+"\nউচ্চারণ: "+wp]],
+q:f.map((x,j)=>{const r=(j+k)%3,o=[0,1,2].map(p=>f[(p+j-r+3)%3]);return[n+" ভাষায় ‘"+m[j]+"’ কোনটি?",o,r]})})});
+function langs(){clear("ভাষা");el("p","কোন ভাষা শিখবেন?");L.forEach((r,k)=>btn(r[0]+" — "+r[1],()=>lesson(k+5),"sub"));btn("সব বিষয়",home)}
+const T=[["What is your name?","আপনার নাম কী?",["My name is Rahim.","I am fine.","It is red."],0],["How are you?","আপনি কেমন আছেন?",["I am a book.","I am fine, thank you.","At ten o’clock."],1],["Where do you live?","আপনি কোথায় থাকেন?",["I like rice.","Yes, I can.","I live in Dhaka."],2],["What do you like to eat?","আপনি কী খেতে পছন্দ করেন?",["I like rice and fish.","I am twenty.","Good night."],0],["How old are you?","আপনার বয়স কত?",["I am at home.","I am twenty years old.","It is Monday."],1],["What time is it?","এখন কয়টা বাজে?",["It is blue.","I am a student.","It is five o’clock."],2],["What is your favourite colour?","আপনার প্রিয় রং কী?",["My favourite colour is green.","I go to school.","Yes, please."],0],["Can you speak English?","আপনি কি ইংরেজি বলতে পারেন?",["No, it is a pen.","Yes, a little.","See you tomorrow."],1]];
+function say(x){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function bubble(face,x,c){const d=el("div","","msg "+(c||"")),s=document.createElement("span"),p=document.createElement("p");s.textContent=face;p.textContent=x;d.append(s,p)}
+function talk(k,score){clear("ইংরেজি ক্লাস");
+if(k==T.length){bubble("👩‍🏫","Well done! আপনি "+bn(T.length)+"টির মধ্যে "+bn(score)+"টি সঠিক করেছেন।");btn("আবার ক্লাস",()=>talk(0,0),"go");btn("সব বিষয়",home);return}
+const [q,m,o,a]=T[k];const bar=el("div","","bar"),f=document.createElement("i");f.style.width=(k+1)/T.length*100+"%";bar.append(f);bubble("👩‍🏫",q+"\n"+m,"ask");btn("🔊 প্রশ্ন শুনুন",()=>say(q));let done=false;
+const bs=o.map((x,j)=>btn(x,()=>{if(done)return;done=true;const ok=j==a;bs[a].style.background="var(--ok)";bs[j].classList.add(ok?"yes":"bad");if(!ok)bs[j].style.background="var(--no)";react(ok);bubble("🧑‍🎓",x,"me");bubble("👩‍🏫",ok?"Very good! খুব ভালো।":"Try to say: "+o[a]);if(!ok)teach(q+"\n"+m,o[a],["আমার নাম রহিম।","আমি ভালো আছি, ধন্যবাদ।","আমি ঢাকায় থাকি।","আমি ভাত ও মাছ খেতে পছন্দ করি।","আমার বয়স বিশ বছর।","এখন পাঁচটা বাজে।","আমার প্রিয় রং সবুজ।","হ্যাঁ, অল্প পারি।"][k]);btn("পরের প্রশ্ন",()=>talk(k+1,score+ok),"go")}))}
+const W=`water:পানি,rice:ভাত,fish:মাছ,milk:দুধ,egg:ডিম,bread:রুটি,fruit:ফল,salt:লবণ,mother:মা,father:বাবা,brother:ভাই,sister:বোন,friend:বন্ধু,teacher:শিক্ষক,student:ছাত্র,doctor:ডাক্তার,farmer:কৃষক,house:বাড়ি,school:বিদ্যালয়,market:বাজার,road:রাস্তা,village:গ্রাম,city:শহর,river:নদী,tree:গাছ,flower:ফুল,sky:আকাশ,sun:সূর্য,moon:চাঁদ,rain:বৃষ্টি,book:বই,pen:কলম,table:টেবিল,chair:চেয়ার,door:দরজা,window:জানালা,money:টাকা,time:সময়,today:আজ,tomorrow:আগামীকাল,morning:সকাল,night:রাত,eat:খাওয়া,drink:পান করা,go:যাওয়া,come:আসা,read:পড়া,write:লেখা,sleep:ঘুমানো,work:কাজ,play:খেলা,buy:কেনা,sell:বিক্রি করা,give:দেওয়া,big:বড়,small:ছোট,good:ভালো,bad:খারাপ,hot:গরম,cold:ঠান্ডা,new:নতুন,old:পুরনো,happy:খুশি,red:লাল,green:সবুজ,blue:নীল,white:সাদা,black:কালো`.split(",").map(x=>x.split(":"));
+let deck=[],num=0;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function endless(){if(!deck.length)deck=mix(W);const w=deck.pop(),r=num++%2,opts=mix([w,...mix(W.filter(x=>x!==w)).slice(0,2)]);clear("একটানা ইংরেজি");
+bubble("👩‍🏫",r?"‘"+w[1]+"’ ইংরেজিতে কী?":"‘"+w[0]+"’ মানে কী?","ask");btn("🔊 ইংরেজি শব্দটা শুনুন",()=>say(w[0]));let done=false;
+const bs=opts.map((x,i)=>btn(x[r?0:1],()=>{if(done)return;done=true;const ok=x===w,b=bs[opts.indexOf(w)];b.style.background="var(--ok)";bs[i].classList.add(ok?"yes":"bad");if(!ok)bs[i].style.background="var(--no)";react(ok);el("p",w[0]+" = "+w[1]);if(!ok)teach("শব্দটি মনে রাখুন",w[0]+" = "+w[1]);btn("পরের প্রশ্ন",endless,"go")}));btn("সব বিষয়",home)}
+function teach(q,ans,mean){const d=document.createElement("section");d.className="teach ask";d.setAttribute("role","alert");[["b","💡 চলুন শিখি"],["p",q],["strong","✅ "+ans],["p",mean||""]].forEach(([t,x])=>{const e=document.createElement(t);e.textContent=x;d.append(e)});app.querySelector(".pts").after(d);d.scrollIntoView({behavior:"smooth",block:"start"})}
+const M={2:["সূর্য কোন দিকে ওঠে?|পূর্ব|পশ্চিম|উত্তর","মানুষ শ্বাসে কোন গ্যাস নেয়?|অক্সিজেন|হিলিয়াম|হাইড্রোজেন","সাধারণ চাপে পানি কত ডিগ্রি সেলসিয়াসে ফোটে?|১০০|৫০|১৫০","পৃথিবীর উপগ্রহ কোনটি?|চাঁদ|মঙ্গল|সূর্য","রক্ত পাম্প করে কোন অঙ্গ?|হৃৎপিণ্ড|ফুসফুস|যকৃৎ","সৌরজগতের সবচেয়ে বড় গ্রহ?|বৃহস্পতি|শনি|পৃথিবী"],3:["বাংলাদেশে ‘সোনালি আঁশ’ কোনটি?|পাট|তুলা|আখ","ডাল জাতীয় ফসল কোনটি?|মসুর|গম|সরিষা","ইউরিয়া সার মূলত কী জোগায়?|নাইট্রোজেন|পটাশিয়াম|ক্যালসিয়াম","কোনটি শীতকালীন সবজি?|ফুলকপি|পটল|ঢেঁড়স","তেলবীজ ফসল কোনটি?|সরিষা|ধান|পাট","মাছ ধানের জমিতে একসঙ্গে চাষকে কী বলে?|ধানক্ষেতে মাছ চাষ|জুম চাষ|ছাদ বাগান"],4:["কম্পিউটারের ‘মস্তিষ্ক’ কোনটি?|প্রসেসর|মনিটর|মাউস","শক্তিশালী পাসওয়ার্ড কোনটি?|T9#mq!4Lz|123456|password","কপি করার শর্টকাট?|Ctrl + C|Ctrl + V|Ctrl + Z","কোনটি ওয়েব ব্রাউজার?|Chrome|Excel|Paint","অচেনা লিংক পেলে কী করবেন?|ক্লিক করব না|সবাইকে পাঠাব|পাসওয়ার্ড দেব","স্থায়ী তথ্য রাখার যন্ত্র কোনটি?|SSD|কিবোর্ড|স্পিকার"]};
+const make=(q,a,x,y)=>{const o=mix([a,x,y]);return[q,o,o.indexOf(a)]};
+function maths(){const a=2+Math.floor(Math.random()*30),b=2+Math.floor(Math.random()*12),t=Math.floor(Math.random()*4),r=[a+b,a*b,a,a*b][t],q=[bn(a)+" + "+bn(b)+" = ?",bn(a)+" × "+bn(b)+" = ?",bn(a+b)+" − "+bn(b)+" = ?",bn(a*b*100)+" টাকার ১% কত?"][t];return make(q,bn(r),bn(r+1),bn(r+10))}
+function grow(i,s,k){btn("← সব বিষয়",home);if(k<s.q.length)return;if(i==1){s.q.push(maths());return}if(!s.all){s.all=s.q.concat((M[i]||[]).map(x=>{const p=x.split("|");return make(...p)}));s.q.push(...mix(s.all.slice(s.q.length)));if(k<s.q.length)return}s.q.push(...mix(s.all))}
+home();
+</script>
+</body>
+</html>
